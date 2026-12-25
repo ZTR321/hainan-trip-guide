@@ -1,0 +1,11 @@
+{
+  "name": "hainan-trip-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "海南21天母女慢游·以文昌为大本营全景真实地图保姆级攻略（2026.12.26–2027.01.15）",
+  "scripts": {
+    "test": "node --test tests/geo-engine.test.mjs",
+    "check": "node --check src/core/geo-engine.js && node --check src/data/trip-data.js && node --check src/map-renderer.js && node --check src/app.js && npm test"
+  }
+}

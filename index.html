@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <meta name="description" content="海南21天母女慢游真实地图保姆级攻略（2026.12.26–2027.01.15）：09:55落地海口美兰机场直奔文昌大本营，主住文昌+元旦错峰轻装玩遍文昌、海口、琼海博鳌、万宁、陵水、三亚、保亭五指山雨林温泉与西线儋州昌江落日。" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <title>海南 21天母女全景慢游 · 主住文昌真实地图攻略（2026.12.26–2027.01.15）</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-main">
+        <div class="hero-title">
+          <h1>🌴 海南 21天母女全景慢游保姆级攻略</h1>
+          <span class="pill pill-mint">🏠 主住文昌大本营</span>
+          <span class="pill pill-sky">✈️ 今日 09:55 美兰落地</span>
+          <span class="pill pill-rose">👩‍👧 长辈友好 · 零特种兵</span>
+          <span class="pill pill-amber">🗓️ 完美错峰元旦三亚高价</span>
+        </div>
+        <p class="hero-sub">
+          📅 2026年12月26日(今天周六) — 2027年1月15日(周五) ｜ 🗺️ 文昌深度 + 海口跨年 + 琼海博鳌 + 万宁陵水三亚 + 雨林温泉 + 西线落日 100% 大满贯
+        </p>
+        <div class="weather-strip" aria-label="今日落地与南北气候速览">
+          <span class="weather-alert"><strong>🧥 今日 12/26 降温提醒：</strong>海口 15–17℃ / 文昌 17–20℃ 阴有小雨+东北风，落地先穿防风外套+长裤！</span>
+          <span><strong>🚄 今日接驳：</strong>美兰站→文昌站动车仅 <strong>17–21 分钟</strong>（¥21–27），室内连廊直达不淋雨</span>
+          <span><strong>☀️ 南北温差：</strong>跨过万宁「牛岭」后三亚 <strong>22–28℃</strong> 晴暖穿夏装，大箱放文昌轻装南下！</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-dark" id="btnPrint">🖨️ 打印 / 存PDF</button>
+      </div>
+    </header>
+
+    <!-- CORE STRATEGY & ANTI-PITFALL BANNER -->
+    <details class="geo-fix-banner" open>
+      <summary>
+        <span>💡 <strong>21天主住文昌「最爽不累」4大核心策略</strong>（点开/收起，出行前必看一遍）</span>
+        <span class="summary-arrow">详情 <i class="chev">▾</i></span>
+      </summary>
+      <div class="geo-fix-grid">
+        <div class="geo-fix-item">
+          <strong>🏠 策略 1 · 大件常驻文昌，轻装分3段外游</strong>
+          <p>20 晚中约 <strong>12–13 晚睡文昌大本营</strong>！海口、琼海博鳌均可高铁 18–24 分钟当天往返；仅在南下东线三亚雨林（5晚）与西线落日（2晚）时拎小箱轻装外宿，妈妈彻底不遭罪。</p>
+        </div>
+        <div class="geo-fix-item">
+          <strong>💰 策略 2 · 元旦神级错峰省一半</strong>
+          <p>12/26–1/2 驻守文昌玩北线+海口跨年+博鳌，<strong>完美避开元旦三亚翻倍房费与人海</strong>！1/3 元旦返程潮一过，立刻轻装南下万宁/陵水/三亚，房价腰斩、景区清静！</p>
+        </div>
+        <div class="geo-fix-item">
+          <strong>👩‍👧 策略 3 · 妈妈舒适 + 女生出片双满足</strong>
+          <p>景区<strong>电瓶车/观光车必买</strong>不硬爬山；跳过极度折腾老人的蜈支洲岛，换成更稳的<strong>分界洲岛+文艺西岛+南山祈福+七仙岭天然温泉</strong>，兼顾海边咖啡与绝美机位。</p>
+        </div>
+        <div class="geo-fix-item">
+          <strong>🚀 策略 4 · 预留火箭发射机动日 + 西线晴天</strong>
+          <p>2027 年 1 月上中旬文昌商业发射场预计有发射窗口，已在文昌留出休整机动日（关注「文昌发布」官宣即可直奔淇水湾看发射）；西线冬季背风少雨，专程安排看正西落日！</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- STICKY TABS -->
+    <nav class="tabs" id="mainTabs" aria-label="攻略视图切换">
+      <button type="button" class="tab-btn active" data-tab="timeline">📅 21天超详时间轴</button>
+      <button type="button" class="tab-btn" data-tab="wenchang">🥥 文昌大本营 12站</button>
+      <button type="button" class="tab-btn" data-tab="east_south">🌴 东线·三亚·雨林 14站</button>
+      <button type="button" class="tab-btn" data-tab="overview">🗺️ 全岛闭环+海口西线</button>
+      <button type="button" class="tab-btn" data-tab="food_check">🍜 美食高铁 &amp; ✅ 清单 <span class="badge-count" id="checkBadge">0/22</span></button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- PANEL 1: 21-DAY ULTRA-DETAILED TIMELINE                   -->
+    <!-- ========================================================= -->
+    <section class="panel active" id="panel-timeline">
+      <div class="stay-summary-bar" aria-label="住宿与行程节奏统计">
+        <div class="stat-tile">
+          <strong>🏠 12–13 晚住文昌</strong>
+          <span>大件行李常驻，随时洗衣服、喝老爸茶休整</span>
+        </div>
+        <div class="stat-tile">
+          <strong>☀️ 5 晚轻装东线+三亚+雨林</strong>
+          <span>1/3–1/8 元旦后错峰：万宁1+陵水1+三亚2+保亭温泉1</span>
+        </div>
+        <div class="stat-tile">
+          <strong>🌅 2 晚轻装西线落日</strong>
+          <span>1/11–1/13 背风暖晴：儋州海花岛1 + 昌江棋子湾1</span>
+        </div>
+        <div class="stat-tile">
+          <strong>🎆 跨年夜可选 1 晚海口</strong>
+          <span>12/31 海口烟花/音乐会，也可搭末班动车24分回文昌</span>
+        </div>
+      </div>
+
+      <div class="phase-filter-bar" id="phaseFilterBar" role="group" aria-label="按阶段筛选21天行程">
+        <button type="button" class="phase-btn active" data-phase="all">🌟 全部 21 天</button>
+        <button type="button" class="phase-btn" data-phase="p1">🥥 阶段1 · 落地+文昌深度 (D1–D5)</button>
+        <button type="button" class="phase-btn" data-phase="p2">🎆 阶段2 · 海口跨年+博鳌 (D6–D8)</button>
+        <button type="button" class="phase-btn" data-phase="p3">☀️ 阶段3 · 东线+三亚+雨林 (D9–D14)</button>
+        <button type="button" class="phase-btn" data-phase="p4">🍵 阶段4 · 中线回营休整 (D15–D16)</button>
+        <button type="button" class="phase-btn" data-phase="p5">🌅 阶段5 · 西线人文落日 (D17–D19)</button>
+        <button type="button" class="phase-btn" data-phase="p6">🎁 阶段6 · 采买免税返程 (D20–D21)</button>
+      </div>
+
+      <div class="timeline-grid" id="timelineList"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANEL 2: WENCHANG BASE 12-STEP REAL MAP                   -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-wenchang">
+      <div class="map-workspace">
+        <div class="card map-card">
+          <div class="card-head">
+            <div class="head-title-row">
+              <h2>🥥 文昌大本营 · 12站深度真实交互地图</h2>
+              <span class="coord-pill" id="wc-coord-mode">GCJ-02 实测纠偏</span>
+            </div>
+
+            <div class="toolbar">
+              <div class="seg-group" role="group" aria-label="文昌底图切换">
+                <button type="button" class="seg-btn active" data-map="wc" data-mode="amap_road">🗺️ 高德街道</button>
+                <button type="button" class="seg-btn" data-map="wc" data-mode="amap_sat">🛰️ 卫星实景</button>
+                <button type="button" class="seg-btn" data-map="wc" data-mode="svg">🎨 离线详图</button>
+                <button type="button" class="seg-btn" data-map="wc" data-mode="osm">🌍 OSM</button>
+              </div>
+              <div class="tool-actions">
+                <button type="button" class="chip chip-action" data-locate="wc" title="获取手机GPS蓝点">📍 定位我</button>
+                <button type="button" class="chip chip-toggle active" data-poi-toggle="wc" aria-pressed="true">🏷️ 辅助地标</button>
+                <div class="zoom-group" role="group" aria-label="缩放控制">
+                  <button type="button" class="zoom-btn" data-zoom="wc:out" title="缩小">−</button>
+                  <button type="button" class="zoom-btn" data-zoom="wc:fit" title="重置全景">↺</button>
+                  <button type="button" class="zoom-btn" data-zoom="wc:in" title="放大">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-toolbar">
+              <div class="filter-row" role="group" aria-label="文昌路线筛选">
+                <button type="button" class="chip active" data-wc-filter="all">全部12站</button>
+                <button type="button" class="chip" data-wc-filter="south"><i class="dot" style="background:#10b981"></i>城区·椰林线 (D1–D2)</button>
+                <button type="button" class="chip" data-wc-filter="east"><i class="dot" style="background:#0284c7"></i>东角航天山海线 (D3)</button>
+                <button type="button" class="chip" data-wc-filter="north"><i class="dot" style="background:#f97316"></i>北段风车公路线 (D4)</button>
+              </div>
+              <div class="quick-pin-row">
+                <button type="button" class="chip chip-hotel" id="btnJumpBase">🏠 文昌站原点</button>
+                <button type="button" class="chip chip-fw" id="btnJumpMulan">🌬️ 木兰湾灯塔</button>
+                <button type="button" class="chip chip-action" id="btnJumpSpace">🚀 淇水湾观礼点</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-stage-wrap" id="wrap-wc">
+            <div class="tile-status-bar" id="status-wc" hidden></div>
+            <div class="leaflet-map-box" id="leaflet-wc" aria-label="文昌深度实时地图"></div>
+            <div class="svg-fallback-wrap" id="svg-wrap-wc">
+              <div class="svg-stage" id="svg-stage-wc"></div>
+            </div>
+          </div>
+
+          <div class="step-strip" id="wc-step-strip" aria-label="文昌步骤快选"></div>
+        </div>
+
+        <aside class="card guide-card">
+          <div class="guide-panel">
+            <div class="step-header-meta">
+              <span class="step-tag" id="wc-badge"></span>
+              <span class="step-time" id="wc-time"></span>
+            </div>
+            <h3 class="guide-title" id="wc-title"></h3>
+            <div class="gps-readout" id="wc-gps"></div>
+            <div class="next-leg-bar" id="wc-next-leg"></div>
+
+            <div class="info-box box-walk">
+              <strong>🚗 怎么去（高铁/包车/自驾指引）</strong>
+              <span id="wc-walk"></span>
+            </div>
+            <div class="info-box box-play">
+              <strong>✨ 玩什么 / 妈妈友好体验</strong>
+              <span id="wc-play"></span>
+            </div>
+            <div class="info-box box-tip">
+              <strong>💡 避坑 &amp; 贴心提醒</strong>
+              <span id="wc-tip"></span>
+            </div>
+
+            <div class="action-row">
+              <a class="btn btn-nav" id="wc-nav-btn" href="#" target="_blank" rel="noopener noreferrer">🧭 高德地图导航</a>
+              <button type="button" class="btn btn-soft" id="wc-copy-btn">📋 复制搜店词</button>
+            </div>
+
+            <div class="nav-controls">
+              <button type="button" class="btn btn-soft" id="wc-prev">◀ 上一站</button>
+              <button type="button" class="btn btn-primary" id="wc-play-btn">▶ 自动演示</button>
+              <button type="button" class="btn btn-soft" id="wc-next">下一站 ▶</button>
+            </div>
+
+            <div class="mantra-banner">
+              <strong>🧭 文昌玩透口诀：</strong><br />
+              文昌海边景点分散（尤其是北段木兰湾和东角石头公园），<strong>最舒服的玩法是“按片区包车 2 天（D3东角 + D4北段）”或短租车 2 天</strong>，既不用担心偏远海滩打不到返程网约车，又能让妈妈随时在车上吹暖风歇脚！
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANEL 3: EAST + SANYA + RAINFOREST 14-STEP REAL MAP       -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-east_south">
+      <div class="map-workspace">
+        <div class="card map-card">
+          <div class="card-head">
+            <div class="head-title-row">
+              <h2>🌴 东线神仙海湾 · 三亚暖冬 · 雨林温泉 14站详图</h2>
+              <span class="coord-pill" id="es-coord-mode">GCJ-02 实测纠偏</span>
+            </div>
+
+            <div class="toolbar">
+              <div class="seg-group" role="group" aria-label="东线三亚底图切换">
+                <button type="button" class="seg-btn active" data-map="es" data-mode="amap_road">🗺️ 高德街道</button>
+                <button type="button" class="seg-btn" data-map="es" data-mode="amap_sat">🛰️ 卫星实景</button>
+                <button type="button" class="seg-btn" data-map="es" data-mode="svg">🎨 离线详图</button>
+                <button type="button" class="seg-btn" data-map="es" data-mode="osm">🌍 OSM</button>
+              </div>
+              <div class="tool-actions">
+                <button type="button" class="chip chip-action" data-locate="es" title="获取手机GPS蓝点">📍 定位我</button>
+                <button type="button" class="chip chip-toggle active" data-poi-toggle="es" aria-pressed="true">🏷️ 气候线/参考点</button>
+                <div class="zoom-group" role="group" aria-label="缩放控制">
+                  <button type="button" class="zoom-btn" data-zoom="es:out" title="缩小">−</button>
+                  <button type="button" class="zoom-btn" data-zoom="es:fit" title="重置全景">↺</button>
+                  <button type="button" class="zoom-btn" data-zoom="es:in" title="放大">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-toolbar">
+              <div class="filter-row" role="group" aria-label="东线区域筛选">
+                <button type="button" class="chip active" data-es-filter="all">全部14站</button>
+                <button type="button" class="chip" data-es-filter="boao_wn"><i class="dot" style="background:#0284c7"></i>博鳌·万宁 (D8–D9)</button>
+                <button type="button" class="chip" data-es-filter="ls_sanya"><i class="dot" style="background:#f43f5e"></i>陵水·三亚暖冬 (D10–D13)</button>
+                <button type="button" class="chip" data-es-filter="rainforest"><i class="dot" style="background:#16a34a"></i>保亭·五指山雨林 (D14–D15)</button>
+              </div>
+              <div class="quick-pin-row">
+                <button type="button" class="chip chip-fw" id="btnJumpNanshan">🙏 南山海上观音</button>
+                <button type="button" class="chip chip-hotel" id="btnJumpSpring">♨️ 七仙岭温泉</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-stage-wrap" id="wrap-es">
+            <div class="tile-status-bar" id="status-es" hidden></div>
+            <div class="leaflet-map-box" id="leaflet-es" aria-label="东线三亚雨林实时地图"></div>
+            <div class="svg-fallback-wrap" id="svg-wrap-es">
+              <div class="svg-stage" id="svg-stage-es"></div>
+            </div>
+          </div>
+
+          <div class="step-strip" id="es-step-strip" aria-label="东线三亚步骤快选"></div>
+        </div>
+
+        <aside class="card guide-card">
+          <div class="guide-panel">
+            <div class="step-header-meta">
+              <span class="step-tag" id="es-badge"></span>
+              <span class="step-time" id="es-time"></span>
+            </div>
+            <h3 class="guide-title" id="es-title"></h3>
+            <div class="gps-readout" id="es-gps"></div>
+            <div class="next-leg-bar" id="es-next-leg"></div>
+
+            <div class="info-box box-walk">
+              <strong>🚄 怎么去（高铁+接驳 / 自驾指引）</strong>
+              <span id="es-walk"></span>
+            </div>
+            <div class="info-box box-play">
+              <strong>✨ 玩什么 / 怎么拍</strong>
+              <span id="es-play"></span>
+            </div>
+            <div class="info-box box-tip">
+              <strong>💡 避坑 &amp; 妈妈友好贴士</strong>
+              <span id="es-tip"></span>
+            </div>
+
+            <div class="action-row">
+              <a class="btn btn-nav" id="es-nav-btn" href="#" target="_blank" rel="noopener noreferrer">🧭 高德地图导航</a>
+              <button type="button" class="btn btn-soft" id="es-copy-btn">📋 复制搜店词</button>
+            </div>
+
+            <div class="nav-controls">
+              <button type="button" class="btn btn-soft" id="es-prev">◀ 上一站</button>
+              <button type="button" class="btn btn-primary" id="es-play-btn">▶ 自动演示</button>
+              <button type="button" class="btn btn-soft" id="es-next">下一站 ▶</button>
+            </div>
+
+            <div class="mantra-banner">
+              <strong>☀️ 跨牛岭贴士：</strong><br />
+              图上橙色虚线是著名的<strong>「牛岭分界线」</strong>！往北万宁/博鳌约 18–22℃，翻过牛岭隧道进入陵水/三亚瞬间升到 <strong>25–28℃</strong>！晴天 11:00–16:00 可在三亚踏浪下水，景区电瓶车千万别省！
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANEL 4: FULL-ISLAND OVERVIEW + HAIKOU & WEST LINE        -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-overview">
+      <div class="card map-card">
+        <div class="card-head">
+          <div class="head-title-row">
+            <h2>🗺️ 海南 21天全景闭环总览图（含海口 + 环岛西线落日）</h2>
+            <span class="coord-pill" id="ov-coord-mode">GCJ-02 实测纠偏</span>
+          </div>
+
+          <div class="toolbar">
+            <div class="seg-group" role="group" aria-label="总览底图切换">
+              <button type="button" class="seg-btn active" data-map="ov" data-mode="amap_road">🗺️ 高德街道</button>
+              <button type="button" class="seg-btn" data-map="ov" data-mode="amap_sat">🛰️ 卫星实景</button>
+              <button type="button" class="seg-btn" data-map="ov" data-mode="svg">🎨 离线详图</button>
+              <button type="button" class="seg-btn" data-map="ov" data-mode="osm">🌍 OSM</button>
+            </div>
+            <div class="tool-actions">
+              <button type="button" class="chip chip-action" data-locate="ov">📍 定位我</button>
+              <button type="button" class="chip chip-toggle active" data-poi-toggle="ov" aria-pressed="true">🏷️ 海口/西线细点</button>
+              <div class="zoom-group" role="group" aria-label="缩放控制">
+                <button type="button" class="zoom-btn" data-zoom="ov:out" title="缩小">−</button>
+                <button type="button" class="zoom-btn" data-zoom="ov:fit" title="重置全景">↺</button>
+                <button type="button" class="zoom-btn" data-zoom="ov:in" title="放大">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-stage-wrap map-stage-ov" id="wrap-ov">
+          <div class="tile-status-bar" id="status-ov" hidden></div>
+          <div class="leaflet-map-box" id="leaflet-ov" aria-label="海南21天全岛闭环地图"></div>
+          <div class="svg-fallback-wrap" id="svg-wrap-ov">
+            <div class="svg-stage" id="svg-stage-ov"></div>
+          </div>
+        </div>
+
+        <div class="step-strip" id="ov-step-strip" aria-label="10大环岛枢纽快选"></div>
+
+        <div class="ov-detail-bar" id="ov-detail-bar">
+          <div class="ov-detail-main">
+            <div class="ov-detail-meta">
+              <span class="ov-leg-chip" id="ov-leg-chip"></span>
+              <span class="gps-inline" id="ov-gps"></span>
+            </div>
+            <div class="ov-detail-text" id="ov-detail-text"></div>
+          </div>
+          <div class="ov-detail-actions">
+            <a class="btn btn-nav" id="ov-nav-btn" href="#" target="_blank" rel="noopener noreferrer">🧭 高德导航</a>
+            <button type="button" class="btn btn-soft" id="ov-copy-btn">📋 复制地名</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-cards">
+        <button type="button" class="day-mini" data-goto-phase="p1">
+          <span class="kicker" style="background:#d1fae5;color:#047857;">阶段 1 · D1–D5 (12/26–12/30)</span>
+          <h3>🥥 落地安顿 + 文昌深度慢游</h3>
+          <p>住文昌｜文南老街、孔庙、东郊椰林、铜鼓岭石头公园、铺前木兰湾风车海岸 + 1天彻底休整。</p>
+        </button>
+        <button type="button" class="day-mini" data-goto-phase="p2">
+          <span class="kicker" style="background:#ffe4e6;color:#be123c;">阶段 2 · D6–D8 (12/31–1/2)</span>
+          <h3>🎆 海口跨年免税 + 琼海博鳌</h3>
+          <p>高铁往返/海口1晚｜省博、骑楼、云洞日落、跨年烟花/音乐会、火山口、海口免税城、南海馆+玉带滩。</p>
+        </button>
+        <button type="button" class="day-mini" data-goto-phase="p3">
+          <span class="kicker" style="background:#e0f2fe;color:#0369a1;">阶段 3 · D9–D14 (1/3–1/8)</span>
+          <h3>☀️ 东线+三亚暖冬+雨林温泉</h3>
+          <p>元旦错峰轻装5晚｜万宁兴隆石梅湾、陵水分界洲岛清水湾、三亚南山天涯西岛、保亭七仙岭泡温泉。</p>
+        </button>
+        <button type="button" class="day-mini" data-goto-phase="p4">
+          <span class="kicker" style="background:#dcfce7;color:#15803d;">阶段 4 · D15–D16 (1/9–1/10)</span>
+          <h3>🍵 五指山雨林公路 → 回营休整</h3>
+          <p>回文昌｜经水满乡毛纳村品雨林红茶返营，洗衣歇脚喝老爸茶，并预留文昌火箭发射机动窗口！</p>
+        </button>
+        <button type="button" class="day-mini" data-goto-phase="p5">
+          <span class="kicker" style="background:#ffedd5;color:#c2410c;">阶段 5 · D17–D19 (1/11–1/13)</span>
+          <h3>🌅 西线东坡古盐田+棋子湾落日</h3>
+          <p>轻装2晚｜冬季西线背风全晴天：东坡书院、千年古盐田、海花岛夜景、棋子湾正西落日、澄迈福山咖啡。</p>
+        </button>
+        <button type="button" class="day-mini" data-goto-phase="p6">
+          <span class="kicker" style="background:#f3e8ff;color:#6d28d9;">阶段 6 · D20–D21 (1/14–1/15)</span>
+          <h3>🎁 采买伴手礼 + 机场免税提货</h3>
+          <p>回文昌→美兰返程｜水果特产顺丰寄回家，离岛前完成免税补单，动车18分直达美兰机场从容提货！</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANEL 5: FOOD, HIGH-SPEED RAIL TABLE & CHECKLIST          -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-food_check">
+      <div class="table-card">
+        <h3>🚄 以文昌为大本营 · 海南环岛高铁核心时刻与耗时速查</h3>
+        <div class="table-scroll">
+          <table class="show-table" id="trainTable">
+            <thead>
+              <tr>
+                <th>出发 → 到达</th>
+                <th>动车耗时</th>
+                <th>参考二等座</th>
+                <th>对应行程日</th>
+                <th>母女出行实用建议</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <h3>🍜 海南必吃地道美食图鉴（按妈妈友好清淡鲜甜优先筛选）</h3>
+        <div class="food-grid" id="foodGrid"></div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-copy">
+          <strong>🎒 母女 21 天出行 &amp; 免税防踩坑核对清单</strong>
+          <span>勾选状态自动保存在手机/电脑本地浏览器</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="checkBar"></div></div>
+        <div class="progress-meta">
+          <strong id="checkPct">0/22 (0%)</strong>
+          <button type="button" class="btn btn-soft btn-xs" id="btnResetChecklist">重置勾选</button>
+        </div>
+      </div>
+
+      <div class="check-grid" id="checklistContainer"></div>
+    </section>
+
+    <footer class="site-footer">
+      海南 21天母女全景慢游攻略（2026-12-26 定制版） · 全部景点坐标基于 OpenStreetMap WGS-84 实测并自动执行高德 GCJ-02 纠偏 · 高铁班次/天气/航天发射窗口以当日 12306 及「文昌发布」官方公告为准 · 祝对象和阿姨在海南玩得暖心、舒心、拍满美照 🌴☀️💙
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
